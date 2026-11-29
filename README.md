@@ -27,7 +27,8 @@ PS3-Woman-and-the-Plough/
 ├── PS3_Template_Report.tex              # LaTeX source of the report
 ├── tables/                              # LaTeX tables written by the script
 │   ├── table_ols_replication.tex
-│   └── table_iv_replication.tex
+│   ├── table_iv_replication.tex
+│   └── table_extension.tex
 └── figures/                             # figures written by the script
     ├── figure_iva_replication.pdf
     └── figure_iva_replication.png
