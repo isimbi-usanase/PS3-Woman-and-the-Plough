@@ -226,35 +226,7 @@ We extend our main specification (Table IV, column 2, of the paper) with an inte
 \end{equation}
 where $Y_c$ is female labour force participation (FLFP), female firm ownership or women in parliament, and $Z_c$ is either a communist-history dummy or centred log income. $X_c$ contains the historical controls and log income and its square (in the income specification, centred log income enters as $Z_c$ together with its square), and standard errors are robust. The plough effect is $\beta_1$ in non-communist countries and $\beta_1+\beta_3$ in communist countries; with income, $\beta_1$ is the effect at mean income. Both hypotheses predict $\beta_3 > 0$.
 
-\begin{table}[htbp]
-\centering
-\caption{Heterogeneity of the plough effect (with continent fixed effects)}
-\label{tab:ext}
-\small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{lcccccc}
-\toprule
- & \multicolumn{3}{c}{$Z_c$ = communist history} & \multicolumn{3}{c}{$Z_c$ = log income (centred)} \\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}
- & FLFP & Ownership & Politics & FLFP & Ownership & Politics \\
- & (1) & (2) & (3) & (4) & (5) & (6) \\
-\midrule
-Plough use ($\beta_1$) & $-14.499^{***}$ & $-15.599^{***}$ & $-4.390^{**}$ & $-13.716^{***}$ & $-17.469^{***}$ & $-6.306^{***}$ \\
- & (4.043) & (5.453) & (2.126) & (3.440) & (5.060) & (1.876) \\
-$Z_c$ ($\beta_2$) & $5.468$ & $3.570$ & $4.339^{*}$ & $-1.761$ & $-0.842$ & $3.570^{***}$ \\
- & (4.448) & (5.858) & (2.595) & (1.578) & (2.168) & (0.738) \\
-Plough $\times$ $Z_c$ ($\beta_3$) & $3.074$ & $-3.467$ & $-3.368$ & $-2.592$ & $-1.198$ & $-3.425^{***}$ \\
- & (6.103) & (9.650) & (3.962) & (1.853) & (2.699) & (0.949) \\
-\midrule
-Effect in communist & $-11.425^{**}$ & $-19.065^{**}$ & $-7.757^{*}$ & & & \\
-countries ($\beta_1+\beta_3$) & (5.636) & (9.114) & (3.938) & & & \\
-\midrule
-Observations & 164 & 122 & 143 & 165 & 123 & 144 \\
-$R^2$ & 0.439 & 0.225 & 0.352 & 0.416 & 0.222 & 0.383 \\
-\bottomrule
-\end{tabular}
-\tablenotes{OLS estimates of equation~\eqref{eq:extension} with historical controls, income controls and continent fixed effects. Heteroskedasticity-robust standard errors in parentheses. * $p<0.10$, ** $p<0.05$, *** $p<0.01$.}
-\end{table}
+\input{tables/table_extension.tex}
 
 Table~\ref{tab:ext} shows no evidence that communism weakened the plough effect. For FLFP, the interaction is small and not significant ($3.07$, SE $6.10$), and the plough effect remains negative and significant in communist countries ($-11.4$, SE $5.6$) compared with $-14.5$ elsewhere. The interactions for firm ownership and politics are not significant either. Since the standard errors are large, we cannot rule out sizeable differences between the two groups. Without continent fixed effects, the interaction estimates are very similar.
 
