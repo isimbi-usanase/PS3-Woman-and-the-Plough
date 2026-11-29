@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering
+\caption{Heterogeneity of the plough effect (with continent fixed effects)}
+\label{tab:ext}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{3}{c}{$Z_c$ = communist history} & \multicolumn{3}{c}{$Z_c$ = log income (centred)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+ & FLFP & Ownership & Politics & FLFP & Ownership & Politics \\
+ & (1) & (2) & (3) & (4) & (5) & (6) \\
+\midrule
+Plough use ($\beta_1$) & $-14.499^{***}$ & $-15.599^{***}$ & $-4.390^{**}$ & $-13.716^{***}$ & $-17.469^{***}$ & $-6.306^{***}$ \\
+ & (4.043) & (5.453) & (2.126) & (3.440) & (5.060) & (1.876) \\
+$Z_c$ ($\beta_2$) & $5.468^{}$ & $3.570^{}$ & $4.339^{*}$ & $-1.761^{}$ & $-0.842^{}$ & $3.570^{***}$ \\
+ & (4.448) & (5.858) & (2.595) & (1.578) & (2.168) & (0.738) \\
+Plough $\times$ $Z_c$ ($\beta_3$) & $3.074^{}$ & $-3.467^{}$ & $-3.368^{}$ & $-2.592^{}$ & $-1.198^{}$ & $-3.425^{***}$ \\
+ & (6.103) & (9.650) & (3.962) & (1.853) & (2.699) & (0.949) \\
+\midrule
+Effect in communist & $-11.425^{**}$ & $-19.065^{**}$ & $-7.757^{*}$ & & & \\
+countries ($\beta_1+\beta_3$) & (5.636) & (9.114) & (3.938) & & & \\
+\midrule
+Observations & 164 & 122 & 143 & 165 & 123 & 144 \\
+$R^2$ & 0.439 & 0.225 & 0.352 & 0.416 & 0.222 & 0.383 \\
+\bottomrule
+\end{tabular}
+\tablenotes{OLS estimates of equation~\eqref{eq:extension} with historical controls, income controls and continent fixed effects. Heteroskedasticity-robust standard errors in parentheses. * $p<0.10$, ** $p<0.05$, *** $p<0.01$.}
+\end{table}
