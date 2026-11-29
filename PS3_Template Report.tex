@@ -331,17 +331,6 @@ Other: invalid instruments & Crop suitability reflects geography, which may affe
 \bottomrule
 \end{tabularx}}
 
-\subsection{Reproducibility checklist}
-
-% Replace $\square$ by $\boxtimes$ (needs \usepackage{amssymb}) for each item you fulfil.
-\begin{itemize}[label=$\square$, leftmargin=*, itemsep=2pt]
-  \item A README file describes the folder structure, the software and package versions, and the order in which the scripts are run.
-  \item One master script runs the whole analysis, starting from the raw data.
-  \item The raw data are not modified; all cleaning is done in code.
-  \item The code only uses relative file paths.
-  \item Every table and figure in the report is produced by a script.
-  \item Random seeds are set wherever results depend on simulation or bootstrapping.
-\end{itemize}
 
 \textit{Use of AI tools.} We used Claude (Anthropic) to discuss the paper's methods, to check our reasoning and numbers against the original replication files, and to help edit parts. All regressions were run by us in R, and we reviewed and verified all text and results in the report.
 
