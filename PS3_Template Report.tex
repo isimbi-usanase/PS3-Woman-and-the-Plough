@@ -341,9 +341,9 @@ Other: invalid instruments & Crop suitability reflects geography, which may affe
   \item[$\boxtimes$] A README file describes the folder structure, the software and package versions, and the order in which the scripts are run.
   \item[$\boxtimes$] One master script runs the whole analysis, starting from the raw data.
   \item[$\boxtimes$] The raw data are not modified; all cleaning is done in code.
-  \item The code only uses relative file paths.              % still unchecked
+  \item[$\boxtimes$] The code only uses relative file paths.              % still unchecked
   \item[$\boxtimes$] Every table and figure in the report is produced by a script.
-  \item Random seeds are set wherever results depend on simulation or bootstrapping.
+  \item[$\boxtimes$] Random seeds are set wherever results depend on simulation or bootstrapping.
 \end{itemize}
 
 \textit{Use of AI tools.} We used Claude (Anthropic) to discuss the paper's methods, to check our reasoning and numbers against the original replication files, and to help edit parts. All regressions were run by us in R, and we reviewed and verified all text and results in the report.
