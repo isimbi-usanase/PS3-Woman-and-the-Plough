@@ -49,10 +49,10 @@ The single script `PS3_Replication_and_Extension.Rmd` runs everything in this or
 | Figure IVa – partial regression plot (Frisch–Waugh–Lovell) | Figure 1 | `figures/figure_iva_replication.pdf` (+ `.png`) |
 | Omitted variable bias: dropping income | Numbers in Section 4, Threat 2 (bias of −3.54, turning point, share below) | printed in the knitted output |
 | Significance: 95% confidence interval | Confidence interval in Section 3.1 | printed in the knitted output |
-| **Extension: heterogeneity of the plough effect** (plough × communist history, plough × centred log income, effect in communist countries β1+β3) | Table 4 (extension) | printed in the knitted output* |
+| **Extension: heterogeneity of the plough effect** (plough × communist history, plough × centred log income, effect in communist countries β1+β3) | Table 4 (extension) | `tables/table_extension.tex` |
 | Extension robustness check (without continent fixed effects) | Statement in Section 5.1 | printed in the knitted output |
 
-\* The extension table is displayed in the knitted HTML file; its values are entered in `PS3_Template_Report.tex`. Table 3 (threats to internal validity) is written by hand and is not produced by code.
+All three tables that contain estimates (Tables 1, 2 and 4) are written by the script and included in `PS3_Template_Report.tex` with `\input{tables/...}`. Table 3 (threats to internal validity) summarises the discussion in Section 4 and is written by hand; it contains no new estimates.
 
 ---
 
