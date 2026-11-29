@@ -5,7 +5,7 @@ output:
   html_document: default
 date: "2026-11-28"
 ---
-# Extension (e): Heterogeneity of the plough effect
+# Extension: Heterogeneity of the plough effect
 
 This file produces the single extension table of the report: models with continent fixed effects, communist history in columns (1)-(3), centred log income in columns (4)-(6), and the marginal plough effect in communist countries.
 
