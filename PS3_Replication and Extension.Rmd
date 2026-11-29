@@ -465,7 +465,7 @@ c(turning_point_usd = unname(exp(turning_point)),
 coefci(ols_models[["IV (2)"]]$model, vcov. = ols_models[["IV (2)"]]$vcov)["plow", ]
 ```
 
-# Extension (e): Heterogeneity of the plough effect
+# Extension : Heterogeneity of the plough effect
 
 This file produces the single extension table of the report: models with continent fixed effects, communist history in columns (1)-(3), centred log income in columns (4)-(6), and the marginal plough effect in communist countries.
 
