@@ -465,7 +465,7 @@ c(turning_point_usd = unname(exp(turning_point)),
 coefci(ols_models[["IV (2)"]]$model, vcov. = ols_models[["IV (2)"]]$vcov)["plow", ]
 ```
 
-# Extension : Heterogeneity of the plough effect
+# Extension: Heterogeneity of the plough effect
 
 This file produces the single extension table of the report: models with continent fixed effects, communist history in columns (1)-(3), centred log income in columns (4)-(6), and the marginal plough effect in communist countries.
 
@@ -631,4 +631,53 @@ m_inc <- feols(
 
 etable(m_comm, keep = "plow")
 etable(m_inc,  keep = "plow")
+```
+## Export the table for the LaTeX report
+
+```{r extension-export}
+fmt_est <- function(x, p) sprintf("$%.3f^{%s}$", x, add_stars(p))
+
+tex_rows <- function(label, r) {
+  c(paste0(label, " & ", paste(fmt_est(r[, 1], r[, 3]), collapse = " & "), " \\\\"),
+    paste0(" & ", paste(sprintf("(%.3f)", r[, 2]), collapse = " & "), " \\\\"))
+}
+
+latex_ext <- c(
+  "\\begin{table}[htbp]",
+  "\\centering",
+  "\\caption{Heterogeneity of the plough effect (with continent fixed effects)}",
+  "\\label{tab:ext}",
+  "\\small",
+  "\\setlength{\\tabcolsep}{3pt}",
+  "\\begin{tabular}{lcccccc}",
+  "\\toprule",
+  " & \\multicolumn{3}{c}{$Z_c$ = communist history} & \\multicolumn{3}{c}{$Z_c$ = log income (centred)} \\\\",
+  "\\cmidrule(lr){2-4}\\cmidrule(lr){5-7}",
+  " & FLFP & Ownership & Politics & FLFP & Ownership & Politics \\\\",
+  " & (1) & (2) & (3) & (4) & (5) & (6) \\\\",
+  "\\midrule",
+  tex_rows("Plough use ($\\beta_1$)", rows[[1]]),
+  tex_rows("$Z_c$ ($\\beta_2$)", rows[[2]]),
+  tex_rows("Plough $\\times$ $Z_c$ ($\\beta_3$)", rows[[3]]),
+  "\\midrule",
+  paste0("Effect in communist & ",
+         paste(fmt_est(me[, "estimate"], me[, "p_value"]), collapse = " & "),
+         " & & & \\\\"),
+  paste0("countries ($\\beta_1+\\beta_3$) & ",
+         paste(sprintf("(%.3f)", me[, "se"]), collapse = " & "),
+         " & & & \\\\"),
+  "\\midrule",
+  paste0("Observations & ", paste(obs, collapse = " & "), " \\\\"),
+  paste0("$R^2$ & ", paste(sprintf("%.3f", r2v), collapse = " & "), " \\\\"),
+  "\\bottomrule",
+  "\\end{tabular}",
+  paste("\\tablenotes{OLS estimates of equation~\\eqref{eq:extension} with historical",
+        "controls, income controls and continent fixed effects.",
+        "Heteroskedasticity-robust standard errors in parentheses.",
+        "* $p<0.10$, ** $p<0.05$, *** $p<0.01$.}"),
+  "\\end{table}"
+)
+
+writeLines(latex_ext, "tables/table_extension.tex")
+normalizePath("tables/table_extension.tex")   # prints where the file was saved
 ```
