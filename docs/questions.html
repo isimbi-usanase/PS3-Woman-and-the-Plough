@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Test yourself · Women and the Plough</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&display=swap">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌾</text></svg>">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="page">
+  <nav id="site-nav"></nav>
+
+  <h2>Test yourself: three exam-style questions</h2>
+  <p>The questions get harder as you go. Try to answer before revealing the solution.</p>
+
+  <div class="question-box">
+    <h3>Question 1 (easy): Interpreting the main coefficient</h3>
+    <p>In the main specification (column 4 of the first table), the coefficient on traditional plough
+       use is −12.93 (SE 3.54). Plough use ranges from 0 to 1 and has a standard deviation of 0.47.
+       (a) Interpret the coefficient in words. (b) What is the effect of a one-standard-deviation
+       increase in plough use? (c) Why do the authors include continent fixed effects?</p>
+    <details><summary>Show answer</summary>
+      <p>(a) Comparing a country where no ancestors used the plough with one where all did, female
+         labour force participation is on average 12.93 percentage points lower, holding the controls
+         and the continent constant. (b) 0.47 × 12.93 ≈ 6.1 percentage points, about 12% of the mean
+         participation rate of 51.35%. (c) They compare each country only with countries on the same
+         continent. This removes differences common to a whole continent, such as shared history or
+         institutions, which could otherwise be confused with the plough effect.</p>
+    </details>
+  </div>
+
+  <div class="question-box">
+    <h3>Question 2 (medium): Omitted variables and measurement error</h3>
+    <p>Suppose societies with unequal gender norms were more likely to adopt the plough, and these
+       norms still lower female participation today. (a) Use the omitted variable bias formula to find
+       the sign of the bias in the OLS estimate. (b) Plough use is also measured with error. In which
+       direction does classical measurement error bias the estimate? (c) On the same 160 countries,
+       OLS gives −12.1 and 2SLS gives −25.0. Which of the two problems seems to dominate?</p>
+    <details><summary>Show answer</summary>
+      <p>(a) Bias = γ × δ, where γ &lt; 0 is the effect of unequal norms on participation and δ &gt; 0 is
+         the relationship between plough use and unequal norms. The bias is negative, so OLS
+         overstates the (negative) effect. (b) Classical measurement error biases the coefficient
+         towards zero (attenuation bias), so OLS understates the effect. (c) The IV estimate is about
+         twice as large in absolute value. If the instruments are valid, this suggests that attenuation
+         from measurement error outweighs the bias from pre-existing norms.</p>
+    </details>
+  </div>
+
+  <div class="question-box">
+    <h3>Question 3 (hard): Is geography a valid instrument?</h3>
+    <p>The authors instrument plough use with the suitability of ancestral land for plough-positive
+       crops (wheat, barley, rye) and plough-negative crops (sorghum, millet). In the first stage,
+       plough-negative suitability barely predicts plough use (0.18, p = 0.17), but in the reduced form
+       it strongly predicts female participation (19.6, p = 0.002). The Hansen J test rejects
+       (p &lt; 0.001). (a) State the exclusion restriction. (b) What do these numbers suggest about it?
+       (c) If the Hansen J test did <em>not</em> reject, would that prove the instruments are valid?</p>
+    <details><summary>Show answer</summary>
+      <p>(a) Crop suitability may affect today's female participation only through its effect on
+         plough use, conditional on the controls. (b) If an instrument hardly moves plough use but
+         strongly moves the outcome, it probably affects the outcome through another channel, for
+         example disease burden, development or the type of farm work the crops require. This points
+         to a violation of the exclusion restriction, and the rejected J test confirms that the two
+         instruments give inconsistent answers. (c) No. The J test only checks whether the two
+         instruments agree with each other. If both were invalid in the same way, the test would not
+         reject, so it can reject validity but never prove it.</p>
+    </details>
+  </div>
+
+  <footer id="site-footer"></footer>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

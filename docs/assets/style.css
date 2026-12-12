@@ -1,0 +1,324 @@
+/* =====================================================================
+   style.css - colours, fonts and shapes of the whole website
+   ===================================================================== */
+
+/* ----- Colours used everywhere (change them here) ----- */
+:root {
+  --bg: #faf7f2;            /* page background (cream) */
+  --text: #2b2622;          /* main text (dark brown-black) */
+  --muted: #6b625a;         /* grey text for notes */
+  --accent: #a0522d;        /* brown: buttons, numbers, links */
+  --beige: #f3e6dc;         /* light beige boxes */
+  --sand: #e8dcc8;          /* darker sand beige (two views) */
+  --border: #e4dcd2;        /* thin borders */
+  --white: #ffffff;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Source Serif 4", Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* The column in the middle of the page */
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+}
+
+/* ----- Titles ----- */
+h1 { font-size: clamp(30px, 5vw, 44px); line-height: 1.2; margin: 24px 0 12px; font-weight: 700; }
+h2 { font-size: clamp(26px, 4vw, 34px); line-height: 1.25; margin: 44px 0 12px; font-weight: 600; }
+h3 { font-size: 24px; line-height: 1.3; margin: 28px 0 8px; font-weight: 600; }
+p  { margin: 0 0 14px; }
+a  { color: var(--accent); }
+
+.eyebrow {                 /* small capital line above the main title */
+  font-size: 14px;
+  color: var(--muted);
+  margin: 24px 0 0;
+}
+.caption { font-size: 14px; color: var(--muted); }
+
+/* ----- HEADER: the row of page links at the top ----- */
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 8px;
+  margin-top: 16px;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+}
+.site-nav a {
+  color: var(--text);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+.site-nav a:hover { background: var(--beige); }
+.site-nav a.active { background: var(--beige); font-weight: 700; }
+
+/* ----- FOOTER ----- */
+.site-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 48px;
+  padding-top: 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.site-footer p { margin: 0; }
+
+/* ----- Beige box with black text ----- */
+.beige-box {
+  background: var(--beige);
+  border-radius: 8px;
+  padding: 18px 22px;
+  margin-bottom: 16px;
+  color: #000;
+}
+.beige-box p { margin: 0 0 10px; }
+.beige-box p:last-child { margin-bottom: 0; }
+
+/* ----- Key numbers (Home) ----- */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 16px;
+  margin: 20px 0 16px;
+}
+.stat {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  text-align: center;
+}
+.stat-number { font-size: 40px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+.stat-label { font-size: 15px; margin-top: 6px; }
+
+/* ----- Two views side by side (Home) ----- */
+.views {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.view { background: var(--sand); border-radius: var(--radius); padding: 18px 20px; color: #000; }
+.view-tag {
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+.view h4 { margin: 4px 0 8px; font-size: 20px; }
+.view p { margin: 0; }
+
+/* ----- Cards in a row (story steps, caveats) ----- */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  /* share rows with the other cards, so titles and texts line up */
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;              /* number, title, text */
+  row-gap: 6px;
+  align-content: start;
+}
+.cards.plain .card { background: transparent; border: none; padding: 0; grid-row: span 2; }
+.card h4 { margin: 0; font-size: 19px; }
+.cards.plain .card h4 { font-size: 24px; font-weight: 600; }
+.card p { margin: 0; font-size: 16px; }
+.card-num {
+  justify-self: start;
+  width: 32px; height: 32px; line-height: 32px;
+  text-align: center;
+  border-radius: 50%;
+  background: var(--accent);
+  color: white;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+/* ----- Big link buttons (Home, "Dig deeper") ----- */
+.link-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 4px 16px;
+}
+.link-card {
+  display: block;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin-top: 8px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--accent);
+  text-decoration: none;
+}
+.link-card:hover { border-color: var(--accent); background: var(--beige); }
+.link-grid .caption { margin: 6px 0 10px; }
+
+/* ----- Controls: labels, drop-down, radio buttons ----- */
+.control { margin-bottom: 18px; }
+.control-label { display: block; font-size: 14px; margin-bottom: 6px; }
+select {
+  width: 100%;
+  font: inherit;
+  font-size: 16px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 8px;
+  background: var(--beige);
+  color: var(--text);
+}
+.radios { display: flex; flex-wrap: wrap; gap: 18px; }
+.radios label { cursor: pointer; }
+input[type="radio"], input[type="range"] { accent-color: var(--accent); }
+
+/* Pill buttons that switch on/off (continents) */
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.pills button {
+  font: inherit;
+  font-size: 14px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--text);
+  cursor: pointer;
+}
+.pills button.active { background: var(--accent); border-color: var(--accent); color: white; }
+
+/* Joined buttons where only one can be chosen (OLS/IV, map choice) */
+.segmented { display: inline-flex; flex-wrap: wrap; }
+.segmented button {
+  font: inherit;
+  font-size: 15px;
+  padding: 5px 14px;
+  border: 1px solid var(--border);
+  background: var(--white);
+  color: var(--text);
+  cursor: pointer;
+  margin-left: -1px;
+}
+.segmented button:first-child { border-radius: 8px 0 0 8px; margin-left: 0; }
+.segmented button:last-child { border-radius: 0 8px 8px 0; }
+.segmented button.active {
+  background: var(--beige);
+  border-color: var(--accent);
+  color: var(--accent);
+  position: relative;
+}
+
+/* Slider */
+.slider-value { font-weight: 700; color: var(--accent); }
+input[type="range"] { width: 100%; }
+.slider-ends { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+
+/* Chart boxes */
+.chart { width: 100%; margin: 8px 0 16px; }
+
+/* ----- Tabs (Results) ----- */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  border-bottom: 2px solid var(--border);
+  margin-bottom: 16px;
+}
+.tabs button {
+  font: inherit;
+  font-size: 16px;
+  background: none;
+  border: none;
+  padding: 8px 2px;
+  margin-bottom: -2px;
+  border-bottom: 2px solid transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+.tabs button.active { color: var(--accent); border-bottom-color: var(--accent); }
+.tab-panel[hidden] { display: none; }
+
+/* ----- Results tables ----- */
+.table-wrap { overflow-x: auto; margin-bottom: 16px; }
+table.results {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--white);
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 15px;
+  color: #000;
+}
+.results th, .results td {
+  padding: 9px 12px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  white-space: nowrap;
+}
+.results th:first-child, .results td:first-child { text-align: left; }
+.results thead th { background: var(--beige); font-weight: 700; }
+.results .se { display: block; color: var(--muted); font-size: 13px; }
+
+/* ----- Expandable boxes (How to read, BibTeX) ----- */
+details.expander {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 8px 0 16px;
+  background: var(--white);
+}
+details.expander summary { cursor: pointer; }
+details.expander[open] summary { margin-bottom: 8px; }
+
+/* ----- Exam questions ----- */
+.question-box {
+  background: var(--beige);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+  color: #000;
+}
+.question-box h3 { margin: 0 0 10px; }
+.question-box p { margin: 0 0 14px; }
+.question-box details {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+.question-box summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.question-box details p { margin: 12px 0 0; }
+
+/* ----- Code block (BibTeX) ----- */
+pre {
+  background: #f1ece5;
+  border-radius: 8px;
+  padding: 14px;
+  overflow-x: auto;
+  font-size: 13px;
+}

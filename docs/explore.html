@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Explore · Women and the Plough</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&display=swap">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌾</text></svg>">
+  <link rel="stylesheet" href="assets/style.css">
+  <!-- Plotly: the library that draws the interactive charts -->
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+<div class="page">
+  <nav id="site-nav"></nav>
+
+  <!-- 1. CHART WITH FILTERS -->
+  <h2>Explore the data: plough heritage and women's roles</h2>
+  <p>Each dot is a country. Moving right, a larger share of the population descends from
+     plough-using ancestors. Choose what to measure and which countries to include,
+     and watch the trend line update.</p>
+
+  <div class="control">
+    <label class="control-label" for="outcome">What to measure</label>
+    <select id="outcome">
+      <option value="flfp">Women in the labour force (%)</option>
+      <option value="ownership">Firms with female owners (%)</option>
+      <option value="politics">Women in parliament (%)</option>
+    </select>
+  </div>
+
+  <div class="control">
+    <span class="control-label">Communist history</span>
+    <div class="radios" id="communist">
+      <label><input type="radio" name="communist" value="all" checked> All</label>
+      <label><input type="radio" name="communist" value="1"> Former communist</label>
+      <label><input type="radio" name="communist" value="0"> Never communist</label>
+    </div>
+  </div>
+
+  <div class="control">
+    <span class="control-label">Continents (click to switch on/off)</span>
+    <div class="pills" id="continents"></div>
+    <p class="caption" id="no-continent" hidden>Select at least one continent to see the countries.</p>
+  </div>
+
+  <div id="scatter" class="chart"></div>
+  <div class="beige-box"><p id="scatter-result"></p></div>
+  <p class="caption">The line is a simple trend without controls, so its slope differs from the numbers
+     on the Results page, which compare similar countries only.</p>
+
+  <!-- 2. HOW BIG IS THE EFFECT? -->
+  <h2>How big is the effect? Move the slider</h2>
+  <p>Pick a share of plough-using ancestors and see how many fewer women are in the labour force,
+     compared with a country whose ancestors never used the plough. Unlike the chart above, these
+     numbers compare similar countries only (same continent, income, climate and history).</p>
+
+  <div class="control">
+    <span class="control-label">Which estimate?</span>
+    <div class="segmented" id="estimate">
+      <button data-value="ols" class="active">Simple comparison (OLS)</button>
+      <button data-value="iv">Natural experiment (IV)</button>
+    </div>
+  </div>
+
+  <div class="control">
+    <label class="control-label" for="share">Share of the population with plough-using ancestors:
+      <span class="slider-value" id="share-value">50%</span></label>
+    <input type="range" id="share" min="0" max="100" step="5" value="50">
+    <div class="slider-ends"><span>0%</span><span>100%</span></div>
+  </div>
+
+  <div class="beige-box" id="effect-result"></div>
+  <div id="effect-chart" class="chart"></div>
+  <p class="caption" id="effect-caption"></p>
+
+  <footer id="site-footer"></footer>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/explore.js"></script>
+</body>
+</html>

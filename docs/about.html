@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About · Women and the Plough</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&display=swap">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌾</text></svg>">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="page">
+  <nav id="site-nav"></nav>
+
+  <h2>About this project</h2>
+
+  <h3>Who we are</h3>
+  <p>We are <b>Team Plough</b>, a group of four students in the course <em>Empirical Methods</em>.
+     For our problem set we replicated and extended the paper below, and built this website to
+     share its main ideas with a general audience.</p>
+
+  <h3>The paper</h3>
+  <div class="beige-box">
+    <p>Alesina, A., Giuliano, P., &amp; Nunn, N. (2013). On the Origins of Gender Roles: Women and the Plough.
+       <em>Quarterly Journal of Economics</em>, 128(2), 469–530.</p>
+  </div>
+  <p>Read it here: <a href="https://doi.org/10.1093/qje/qjt005">doi.org/10.1093/qje/qjt005</a></p>
+
+  <details class="expander">
+    <summary>Cite the paper (BibTeX)</summary>
+<pre>@article{alesina2013origins,
+  title   = {On the Origins of Gender Roles: Women and the Plough},
+  author  = {Alesina, Alberto and Giuliano, Paola and Nunn, Nathan},
+  journal = {The Quarterly Journal of Economics},
+  volume  = {128},
+  number  = {2},
+  pages   = {469--530},
+  year    = {2013},
+  doi     = {10.1093/qje/qjt005}
+}</pre>
+  </details>
+
+  <h3>Data and replication</h3>
+  <ul>
+    <li><b>Data:</b> the country-level dataset from the authors' replication package
+        (about 180 countries, outcomes measured around the year 2000).</li>
+    <li><b>Plough use:</b> ethnographic records of whether each ethnic group's ancestors farmed with the
+        plough, linked to today's countries through where people's ancestors came from.</li>
+    <li><b>Our replication:</b> we rewrote the authors' Stata code in R and obtained the same coefficients
+        and standard errors, up to the third decimal.</li>
+    <li><b>Our extension:</b> we tested whether a communist history or higher income weakened the plough effect.</li>
+  </ul>
+
+  <h3>How this site was built</h3>
+  <ul>
+    <li>Written in <b>HTML, CSS and JavaScript</b>, with <b>Plotly</b> for the interactive charts and the map.
+        The data were prepared in <b>R</b>.</li>
+    <li>As encouraged by the course, we used an AI coding assistant (<b>Claude Code</b>) for the technical
+        parts. The content, the results and the exam questions come from our own replication report.</li>
+    <li>Hosted for free on <b>GitHub Pages</b>. The code is on <a class="repo-link" href="#">GitHub</a>.</li>
+  </ul>
+
+  <footer id="site-footer"></footer>
+</div>
+<script src="assets/site.js"></script>
+</body>
+</html>

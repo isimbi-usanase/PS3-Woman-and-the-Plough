@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Results · Women and the Plough</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@400;600;700&display=swap">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌾</text></svg>">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="page">
+  <nav id="site-nav"></nav>
+
+  <!-- 1. TABLES WITH TABS (numbers from our replication, tables/*.tex) -->
+  <h2>What the numbers say</h2>
+  <p>Choose one of the three steps of our analysis. Standard errors in parentheses;
+     stars show how unlikely the result is to be pure chance:
+     * p &lt; 0.10, ** p &lt; 0.05, *** p &lt; 0.01.</p>
+
+  <div class="tabs" id="tabs">
+    <button data-tab="tab-ols" class="active">The main result</button>
+    <button data-tab="tab-iv">Using geography</button>
+    <button data-tab="tab-ext">Did communism change it?</button>
+  </div>
+
+  <!-- Tab 1: OLS -->
+  <div class="tab-panel" id="tab-ols">
+    <div class="table-wrap"><table class="results">
+      <thead><tr><th></th><th>(1)</th><th>(2)</th><th>(3)</th><th>(4)</th></tr></thead>
+      <tbody>
+        <tr><td>Traditional plough use</td>
+            <td>−14.90***<span class="se">(3.32)</span></td>
+            <td>−15.96***<span class="se">(3.88)</span></td>
+            <td>−12.40***<span class="se">(2.96)</span></td>
+            <td>−12.93***<span class="se">(3.54)</span></td></tr>
+        <tr><td>Historical controls</td><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+        <tr><td>Income controls</td><td>no</td><td>no</td><td>yes</td><td>yes</td></tr>
+        <tr><td>Compare within continent</td><td>no</td><td>yes</td><td>no</td><td>yes</td></tr>
+        <tr><td>Countries</td><td>177</td><td>177</td><td>165</td><td>165</td></tr>
+        <tr><td>R-squared</td><td>0.22</td><td>0.28</td><td>0.40</td><td>0.41</td></tr>
+      </tbody>
+    </table></div>
+    <div class="beige-box"><p>Outcome: women in the labour force (%). Whatever we control for, countries with a plough
+      heritage have 12 to 16 percentage points fewer working women. In our main specification
+      (column 4), the gap is 12.9 points, about a quarter of the average participation rate of 51%.</p></div>
+  </div>
+
+  <!-- Tab 2: IV -->
+  <div class="tab-panel" id="tab-iv" hidden>
+    <div class="table-wrap"><table class="results">
+      <thead><tr><th></th><th>Estimate</th><th>Std. error</th><th>p-value</th></tr></thead>
+      <tbody>
+        <tr><td>Effect of plough, using geography (2SLS)</td><td>−25.01</td><td>(7.51)</td><td>0.001</td></tr>
+        <tr><td>Effect of plough, simple comparison (OLS)</td><td>−12.09</td><td>(3.59)</td><td>&lt; 0.001</td></tr>
+        <tr><td>Land suits wheat, barley, rye → plough use</td><td>0.63</td><td>(0.09)</td><td>&lt; 0.001</td></tr>
+        <tr><td>Land suits sorghum, millet → plough use</td><td>0.19</td><td>(0.13)</td><td>0.166</td></tr>
+      </tbody>
+    </table></div>
+    <p class="caption">All models use the same 160 countries.</p>
+    <div class="beige-box"><p>Here the authors use geography as a natural experiment: some land is simply better suited
+      to crops that benefit from the plough. Land suited to wheat, barley and rye strongly predicts
+      plough use. Using only this variation, the effect doubles to 25 points. But the test of the
+      instruments (Hansen J) fails, so geography may also affect women's work in other ways.</p></div>
+  </div>
+
+  <!-- Tab 3: extension -->
+  <div class="tab-panel" id="tab-ext" hidden>
+    <div class="table-wrap"><table class="results">
+      <thead><tr><th></th><th>Labour force</th><th>Firm owners</th><th>Parliament</th></tr></thead>
+      <tbody>
+        <tr><td>Plough effect, never communist</td>
+            <td>−14.50***<span class="se">(4.04)</span></td>
+            <td>−15.60***<span class="se">(5.45)</span></td>
+            <td>−4.39**<span class="se">(2.13)</span></td></tr>
+        <tr><td>Plough effect, former communist</td>
+            <td>−11.43**<span class="se">(5.64)</span></td>
+            <td>−19.07**<span class="se">(9.11)</span></td>
+            <td>−7.76*<span class="se">(3.94)</span></td></tr>
+        <tr><td>Difference</td>
+            <td>3.07<span class="se">(6.10)</span></td>
+            <td>−3.47<span class="se">(9.65)</span></td>
+            <td>−3.37<span class="se">(3.96)</span></td></tr>
+        <tr><td>Countries</td><td>164</td><td>122</td><td>143</td></tr>
+      </tbody>
+    </table></div>
+    <div class="beige-box"><p>Communist regimes actively brought women into paid work. Did that erase the plough effect?
+      No: the effect is negative and statistically significant in former communist countries too,
+      and none of the differences is significant. Deep-rooted norms seem hard to change by policy,
+      although our estimates are imprecise.</p></div>
+  </div>
+
+  <!-- 2. HOW TO READ THE TABLES -->
+  <details class="expander">
+    <summary>How to read these tables</summary>
+    <ul>
+      <li><b>Coefficient</b> (the big number): how much the outcome changes when plough heritage goes
+          from 0% to 100%. For example, −12.93 means 12.93 percentage points fewer women in the labour force.</li>
+      <li><b>Standard error</b> (in brackets): how precise the estimate is. Smaller means more precise.
+          A rough range of plausible values is the coefficient ± 2 standard errors.</li>
+      <li><b>Stars</b>: how unlikely it is that we would see such a large number by pure chance if the
+          true effect were zero. Three stars (***) means less than 1% likely.</li>
+      <li><b>Controls</b> (yes/no): other things held fixed, so that we compare similar countries,
+          for example in climate, history or income.</li>
+      <li><b>R-squared</b>: the share of the differences between countries that the model explains
+          (0 = nothing, 1 = everything).</li>
+    </ul>
+  </details>
+
+  <!-- 3. ROBUSTNESS -->
+  <h2>Does the result hold up?</h2>
+  <p>A single regression can be fragile. These are the main checks, from the paper and from our own work:</p>
+  <div class="beige-box">
+    <p><b>More controls.</b> Adding many other country characteristics barely changes the result.
+       The biggest change comes from religion: the effect shrinks from −12.4 to −9.9, but stays clearly
+       negative.</p>
+    <p><b>More geography.</b> Controlling for terrain slope, soil depth, temperature and rainfall leaves
+       the result in place.</p>
+    <p><b>Other outcomes.</b> Plough countries also have fewer firms owned by women and fewer women in
+       parliament (see the third table above).</p>
+    <p><b>Children of immigrants.</b> Daughters of immigrants who live in the same country, with the same
+       laws and labour market, still work less if their parents come from a plough country. This makes a
+       purely institutional explanation unlikely.</p>
+    <p><b>Our own check.</b> Our extension gives very similar results with and without comparing
+       countries within the same continent.</p>
+  </div>
+
+  <footer id="site-footer"></footer>
+</div>
+<script src="assets/site.js"></script>
+<script src="assets/tabs.js"></script>
+</body>
+</html>
